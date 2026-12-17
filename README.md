@@ -1,16 +1,29 @@
-# React + Vite
+# Rahul Soni · Developer portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A space-themed portfolio built with React and Vite. Visitors can browse projects, explore a timeline and use an interactive terminal. A canvas starfield and custom audio effects tie the sections together.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js 22.12 or newer and npm. From the project root, install the locked dependencies and start Vite.
 
-## React Compiler
+```sh
+npm ci
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open the local URL printed by Vite. For the contact API, run `npm run server` in a second terminal. The [Vite proxy](vite.config.js) forwards API requests to the Express server on port 5000.
 
-## Expanding the Oxlint configuration
+## Customize the site
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| Change | Source |
+| --- | --- |
+| Featured work | [ProjectsSection.jsx](src/components/ProjectsSection.jsx) |
+| Terminal commands | [TerminalSection.jsx](src/components/TerminalSection.jsx) |
+| Starfield | [StarfieldCanvas.jsx](src/components/StarfieldCanvas.jsx) |
+| Contact handling | [Express server](server/index.js) |
+
+For email delivery, configure the server environment with `NOTIFICATION_EMAIL` and the SMTP settings read by the server. Keep mail credentials on the server.
+
+## Build and deployment
+
+Run `npm run build` to generate the static site in `dist/`. The [Pages workflow](.github/workflows/deploy.yml) publishes the frontend. The Express API needs a separate Node.js host and routing for API requests in production.
